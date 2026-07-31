@@ -14,6 +14,9 @@ import { listKeysTool, listKeysToolMetadata } from "./tools/list_keys";
 import { rememberToolDef } from "./tools/remember";
 import { forgetToolDef } from "./tools/forget";
 import { squashToolDef, compactionStatsToolDef } from "./tools/squash";
+import { storeDocToolDef } from "./tools/store_doc";
+import { getDocToolDef } from "./tools/get_doc";
+import { listDocsToolDef } from "./tools/list_docs";
 import {
   createNamespaceTool,
   listNamespacesTool,
@@ -166,6 +169,38 @@ export function registerTools(): void {
       inputSchema: DeleteNamespaceInputSchema,
     },
     wrapHandler(deleteNamespaceTool),
+  );
+
+  server.registerTool(
+    storeDocToolDef.name,
+    {
+      title: storeDocToolDef.title,
+      description: storeDocToolDef.description,
+      inputSchema: storeDocToolDef.inputSchema,
+    },
+    wrapHandler(storeDocToolDef.handler),
+  );
+
+  server.registerTool(
+    getDocToolDef.name,
+    {
+      title: getDocToolDef.title,
+      description: getDocToolDef.description,
+      inputSchema: getDocToolDef.inputSchema,
+      annotations: { readOnlyHint: true },
+    },
+    wrapHandler(getDocToolDef.handler),
+  );
+
+  server.registerTool(
+    listDocsToolDef.name,
+    {
+      title: listDocsToolDef.title,
+      description: listDocsToolDef.description,
+      inputSchema: listDocsToolDef.inputSchema,
+      annotations: { readOnlyHint: true },
+    },
+    wrapHandler(listDocsToolDef.handler),
   );
 }
 
